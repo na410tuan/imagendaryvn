@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceSlider from '../components/ServiceSlider.astro';
+import Check from '../components/Check.astro';
+import { services, site } from '../data/site';
+
+const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
+---
+
+<Base
+  title="Real estate photo editing services"
+  description="HDR blending, flambient, virtual staging, day to dusk, sky replacement, object removal and 2D floor plans, hand-edited and delivered in 24 hours."
+>
+  <section class="page-hero dark">
+    <div class="wrap">
+      <h1>Real estate photo editing services</h1>
+      <p class="lede">
+        Every image is edited by hand and checked by a second editor. Send RAW or JPG files and get them back
+        within {site.standardTurnaround}.
+      </p>
+      <nav class="jump" aria-label="Jump to a service">
+        <ul>
+          {services.map((s) => <li><a href={`#${s.slug}`}>{s.name}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </section>
+
+  <div class="service-list">
+    {services.map((s, i) => (
+      <section class:list={['service', 'section-tight', { white: i % 2 === 0 }]} id={s.slug} aria-labelledby={`${s.slug}-title`}>
+        <div class:list={['wrap', 'service-grid', { flip: i % 2 === 1 }]}>
+          <div class="service-media">
+            <ServiceSlider service={s} />
+          </div>
+          <div class="service-body">
+            <h2 id={`${s.slug}-title`}>{s.name}</h2>
+            <p class="service-price">
+              <span class="price">{fmt(s.price)}</span> <span class="note">{s.unit}</span>
+            </p>
+            <p class="service-desc">{s.description}</p>
+            <ul class="tick-list">
+              {s.includes.map((inc) => <li><Check /><span>{inc}</span></li>)}
+            </ul>
+            <div class="btn-row">
+              <a href={`/order/?service=${s.slug}`} class="btn btn-ink">Order this service<span class="visually-hidden">: {s.name}</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .jump { margin-top: var(--s-7); }
+  .jump ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-2); }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 var(--s-4);
+    border: 1px solid var(--ink-3);
+    border-radius: 999px;
+    color: var(--on-ink) !important;
+    text-decoration: none;
+    font-size: var(--step--1);
+    font-weight: 500;
+    transition: border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+  }
+  .jump a:hover { border-color: var(--glow); background: rgba(244, 181, 68, 0.08); }
+
+  .service { scroll-margin-top: 72px; }
+  .service-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: var(--s-8); align-items: center; }
+  .service-grid.flip .service-media { order: 2; }
+  .service-body { display: grid; gap: var(--s-4); justify-items: start; }
+  .service-body h2 { font-size: var(--step-3); }
+  .service-price .price { font-size: var(--step-2); font-stretch: 112%; }
+  .service-desc { color: var(--muted); max-width: 52ch; }
+  .service-body .tick-list { margin-block: var(--s-2) var(--s-3); }
+
+  @media (max-width: 900px) {
+    .service-grid { grid-template-columns: 1fr; gap: var(--s-5); }
+    .service-grid.flip .service-media { order: 0; }
+  }
+</style>

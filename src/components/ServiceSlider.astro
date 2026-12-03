@@ -1,0 +1,30 @@
+---
+// Before/after slider for one service.
+// When real photos exist, put them in public/images/work/<slug>-before.jpg and
+// <slug>-after.jpg and list the slug in `photoSlugs` below: the slider will
+// switch from the sample illustration to the photos automatically.
+import BeforeAfter from './BeforeAfter.astro';
+import Scene from './Scene.astro';
+import type { Service } from '../data/site';
+
+interface Props {
+  service: Service;
+  intro?: boolean;
+  ratio?: string;
+  class?: string;
+}
+
+const photoSlugs: string[] = []; // e.g. ['hdr-blending', 'day-to-dusk']
+
+const { service, intro = false, ratio, class: className } = Astro.props;
+const hasPhotos = photoSlugs.includes(service.slug);
+---
+
+<BeforeAfter label={service.name} intro={intro} sample={!hasPhotos} ratio={ratio} class={className}>
+  {hasPhotos
+    ? <img slot="before" src={`/images/work/${service.slug}-before.jpg`} alt="" loading="lazy" decoding="async" />
+    : <Scene slot="before" scene={service.scene} state={service.beforeState} label={`${service.name}: original`} />}
+  {hasPhotos
+    ? <img slot="after" src={`/images/work/${service.slug}-after.jpg`} alt={`${service.name} result`} loading="lazy" decoding="async" />
+    : <Scene slot="after" scene={service.scene} state={service.afterState} label={`${service.name}: edited`} />}
+</BeforeAfter>

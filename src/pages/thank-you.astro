@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+---
+
+<Base title="Order received" noindex>
+  <section class="page-hero dark done">
+    <div class="wrap">
+      <h1>Order received</h1>
+      <p class="lede">
+        Thank you. We have your order and will confirm it by email within a few hours. If you do not hear from us,
+        check your spam folder or write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+      </p>
+      <div class="btn-row">
+        <a href="/" class="btn">Back to home</a>
+        <a href="/portfolio/" class="btn btn-ghost">Browse our work</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .done { padding-block: var(--s-9); }
+  .done .btn-row { margin-top: var(--s-6); }
+</style>

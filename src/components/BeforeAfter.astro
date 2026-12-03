@@ -1,0 +1,267 @@
+---
+// Accessible before/after comparison slider.
+// Drag anywhere on the image, or focus it and use the arrow keys.
+interface Props {
+  label: string;           // what is being compared, read by screen readers
+  intro?: boolean;         // play a one-off sweep when the slider first comes into view
+  start?: number;          // starting position, 0–100
+  sample?: boolean;        // show the "sample illustration" flag
+  ratio?: string;          // CSS aspect-ratio
+  class?: string;
+}
+
+const { label, intro = false, start = 50, sample = false, ratio = '16 / 10', class: className } = Astro.props;
+---
+
+<figure
+  class:list={['ba', className]}
+  data-ba
+  data-intro={intro ? '' : undefined}
+  style={`--pos:${start}%; aspect-ratio:${ratio};`}
+>
+  <div class="ba-layer ba-after"><slot name="after" /></div>
+  <div class="ba-layer ba-before" aria-hidden="true"><slot name="before" /></div>
+
+  <span class="ba-tag ba-tag-before" aria-hidden="true">Before</span>
+  <span class="ba-tag ba-tag-after" aria-hidden="true">After</span>
+  {sample && <span class="ba-sample sample-flag">Sample illustration</span>}
+
+  <div class="ba-divider" aria-hidden="true">
+    <span class="ba-knob">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6-6 6 6 6" /><path d="m15 6 6 6-6 6" /></svg>
+    </span>
+  </div>
+
+  <input
+    class="ba-range"
+    type="range"
+    min="0"
+    max="100"
+    step="1"
+    value={start}
+    aria-label={`Compare before and after: ${label}`}
+    aria-valuetext={`${start}% before`}
+  />
+  <figcaption class="visually-hidden">{label}. Left side shows the original photo, right side the edited result.</figcaption>
+</figure>
+
+<style>
+  .ba {
+    position: relative;
+    margin: 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: #0f1530;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: ew-resize;
+    isolation: isolate;
+  }
+
+  .ba-layer {
+    position: absolute;
+    inset: 0;
+  }
+  .ba-layer :global(img),
+  .ba-layer :global(svg) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ba-before {
+    clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+  }
+
+  .ba-tag {
+    position: absolute;
+    top: var(--s-4);
+    z-index: 2;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+    font-size: var(--step--1);
+    font-weight: 600;
+    line-height: 1.3;
+    background: rgba(15, 21, 48, 0.72);
+    color: #fff;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-out);
+  }
+  .ba-tag-before { left: var(--s-4); }
+  .ba-tag-after { right: var(--s-4); background: var(--glow); color: var(--on-glow); }
+
+  .ba-sample {
+    position: absolute;
+    bottom: var(--s-3);
+    right: var(--s-3);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .ba-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--pos);
+    z-index: 3;
+    width: 3px;
+    margin-left: -1.5px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(15, 21, 48, 0.25);
+    pointer-events: none;
+  }
+  .ba-knob {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 6px 20px rgba(15, 21, 48, 0.35);
+    transition: transform 180ms var(--ease-out);
+  }
+  .ba.is-dragging .ba-knob { transform: translate(-50%, -50%) scale(1.08); }
+
+  .ba-range {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none; /* pointer handled by the figure; the input is for keyboard + AT */
+  }
+  .ba:has(.ba-range:focus-visible) {
+    outline: 3px solid var(--glow);
+    outline-offset: 3px;
+  }
+  .ba:has(.ba-range:focus-visible) .ba-knob {
+    box-shadow: 0 0 0 4px var(--glow), 0 6px 20px rgba(15, 21, 48, 0.35);
+  }
+</style>
+
+<script>
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function setup(fig: HTMLElement) {
+    if (fig.dataset.ready) return;
+    fig.dataset.ready = '1';
+    const range = fig.querySelector<HTMLInputElement>('.ba-range')!;
+    let raf = 0;
+    let introPlaying = false;
+
+    const set = (v: number) => {
+      const pos = Math.max(0, Math.min(100, v));
+      fig.style.setProperty('--pos', `${pos}%`);
+      range.value = String(Math.round(pos));
+      range.setAttribute('aria-valuetext', `${Math.round(pos)}% before`);
+    };
+
+    const stopIntro = () => {
+      if (introPlaying) {
+        cancelAnimationFrame(raf);
+        introPlaying = false;
+      }
+    };
+
+    const fromPointer = (e: PointerEvent) => {
+      const r = fig.getBoundingClientRect();
+      set(((e.clientX - r.left) / r.width) * 100);
+    };
+
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+    let decided = false;
+
+    fig.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      stopIntro();
+      startX = e.clientX;
+      startY = e.clientY;
+      decided = e.pointerType === 'mouse';
+      dragging = decided;
+      if (dragging) {
+        fig.setPointerCapture(e.pointerId);
+        fig.classList.add('is-dragging');
+        fromPointer(e);
+      }
+    });
+
+    fig.addEventListener('pointermove', (e) => {
+      if (!decided) {
+        const dx = Math.abs(e.clientX - startX);
+        const dy = Math.abs(e.clientY - startY);
+        if (dx < 6 && dy < 6) return;
+        decided = true;
+        dragging = dx > dy; // horizontal on touch = drag, vertical = let the page scroll
+        if (dragging) {
+          fig.setPointerCapture(e.pointerId);
+          fig.classList.add('is-dragging');
+        }
+      }
+      if (dragging) fromPointer(e);
+    });
+
+    const end = (e: PointerEvent) => {
+      if (!decided && e.type === 'pointerup') fromPointer(e); // a tap jumps to that spot
+      dragging = false;
+      decided = false;
+      fig.classList.remove('is-dragging');
+    };
+    fig.addEventListener('pointerup', end);
+    fig.addEventListener('pointercancel', end);
+
+    range.addEventListener('input', () => {
+      stopIntro();
+      set(Number(range.value));
+    });
+
+    if (fig.hasAttribute('data-intro') && !reduceMotion && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((en) => en.isIntersecting)) return;
+          io.disconnect();
+          // One orchestrated sweep: reveal the edit, glance back at the original, settle.
+          const keys = [
+            { t: 0, v: 50 },
+            { t: 900, v: 12 },
+            { t: 1900, v: 82 },
+            { t: 2700, v: 50 },
+          ];
+          const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+          let t0 = 0;
+          introPlaying = true;
+          const step = (now: number) => {
+            if (!introPlaying) return;
+            if (!t0) t0 = now;
+            const t = now - t0;
+            const i = keys.findIndex((k) => k.t > t);
+            if (i === -1) {
+              set(50);
+              introPlaying = false;
+              return;
+            }
+            const a = keys[i - 1];
+            const b = keys[i];
+            set(a.v + (b.v - a.v) * ease((t - a.t) / (b.t - a.t)));
+            raf = requestAnimationFrame(step);
+          };
+          setTimeout(() => (raf = requestAnimationFrame(step)), 500);
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(fig);
+    }
+  }
+
+  const init = () => document.querySelectorAll<HTMLElement>('[data-ba]').forEach(setup);
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

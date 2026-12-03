@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import Check from '../components/Check.astro';
+import { services, faqs, site } from '../data/site';
+
+const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
+---
+
+<Base title="Pricing" description="Transparent per-image prices for real estate photo editing. No subscriptions, no minimum order, first 3 edits free.">
+  <section class="page-hero dark">
+    <div class="wrap">
+      <h1>Pay per image. Nothing else.</h1>
+      <p class="lede">
+        No subscriptions, no setup fees and no minimum order. Your first {site.freeTrialImages} images are free, so you can
+        judge the quality before you spend anything.
+      </p>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap pricing-grid">
+      <div>
+        <table class="pricing-table">
+          <caption class="visually-hidden">Price list per service, in US dollars</caption>
+          <thead>
+            <tr>
+              <th scope="col">Service</th>
+              <th scope="col">Standard ({site.standardTurnaround})</th>
+              <th scope="col">Rush ({site.rushTurnaround})</th>
+            </tr>
+          </thead>
+          <tbody>
+            {services.map((s) => (
+              <tr>
+                <th scope="row">
+                  <a href={`/services/#${s.slug}`} class="pt-name">{s.name}</a>
+                  <span class="pt-sum">{s.summary}</span>
+                </th>
+                <td data-label="Standard"><span class="price">{fmt(s.price)}</span><span class="note">{s.unit}</span></td>
+                <td data-label="Rush"><span class="price">{fmt(s.price * 1.5)}</span><span class="note">{s.unit}</span></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="note table-note">All prices in US dollars. Rush delivery is charged at 1.5× the standard price.</p>
+      </div>
+
+      <aside class="included" aria-labelledby="included-title">
+        <h2 id="included-title">Included with every order</h2>
+        <ul class="tick-list">
+          <li><Check /><span>Unlimited free revisions</span></li>
+          <li><Check /><span>Second-editor quality check</span></li>
+          <li><Check /><span>Full-resolution JPG, plus TIFF or PSD on request</span></li>
+          <li><Check /><span>Your saved style preferences</span></li>
+          <li><Check /><span>Delivery to Dropbox, Google Drive or email</span></li>
+          <li><Check /><span>Monthly invoicing for regular clients</span></li>
+        </ul>
+        <div class="volume">
+          <h3>Sending more than 500 images a month?</h3>
+          <p>We offer volume pricing for agencies and busy studios. <a href={`mailto:${site.email}?subject=Volume%20pricing`}>Ask for a quote</a>.</p>
+        </div>
+        <a href="/order/" class="btn btn-ink">Start free trial</a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-title">
+    <div class="wrap faq-wrap">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .pricing-grid { display: grid; grid-template-columns: 1.7fr 1fr; gap: var(--s-8); align-items: start; }
+
+  .pricing-table { width: 100%; border-collapse: collapse; }
+  .pricing-table thead th {
+    text-align: right;
+    font-size: var(--step--1);
+    font-weight: 500;
+    color: var(--muted);
+    padding: 0 0 var(--s-3) var(--s-4);
+    border-bottom: 2px solid var(--ink);
+    white-space: nowrap;
+  }
+  .pricing-table thead th:first-child { text-align: left; padding-left: 0; }
+  .pricing-table tbody th, .pricing-table td { padding: var(--s-5) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .pricing-table tbody th { text-align: left; font-weight: 400; padding-right: var(--s-5); }
+  .pricing-table td { text-align: right; padding-left: var(--s-4); white-space: nowrap; }
+  .pt-name { display: block; font-weight: 650; font-size: var(--step-1); font-stretch: 110%; color: var(--ink); text-decoration: none; }
+  .pt-name:hover { text-decoration: underline; }
+  .pt-sum { display: block; color: var(--muted); font-size: var(--step--1); margin-top: var(--s-1); max-width: 44ch; }
+  .pricing-table .price { display: block; font-size: var(--step-2); font-stretch: 112%; }
+  .table-note { margin-top: var(--s-4); }
+
+  .included {
+    position: sticky;
+    top: 96px;
+    display: grid;
+    gap: var(--s-5);
+    justify-items: start;
+    padding: var(--s-6);
+    border-radius: var(--radius);
+    background: var(--paper);
+  }
+  .included h2 { font-size: var(--step-2); }
+  .volume { padding-top: var(--s-5); border-top: 1px solid var(--line); display: grid; gap: var(--s-2); }
+  .volume h3 { font-size: var(--step-0); font-stretch: 108%; }
+  .volume p { color: var(--muted); }
+
+  .faq-wrap { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--s-8); align-items: start; }
+  .faq-wrap h2 { font-size: var(--step-3); }
+
+  @media (max-width: 980px) {
+    .pricing-grid, .faq-wrap { grid-template-columns: 1fr; gap: var(--s-7); }
+    .included { position: static; }
+  }
+  @media (max-width: 600px) {
+    .pricing-table thead { display: none; }
+    .pricing-table, .pricing-table tbody, .pricing-table tr { display: block; }
+    .pricing-table tr { padding-block: var(--s-5); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+    .pricing-table tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
+    .pricing-table td { display: block; padding: 0; border: 0; text-align: left; }
+    .pricing-table td::before { content: attr(data-label); display: block; font-size: var(--step--1); color: var(--muted); }
+  }
+</style>

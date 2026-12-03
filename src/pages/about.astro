@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
+import Scene from '../components/Scene.astro';
+import { site } from '../data/site';
+
+// TODO: replace the story below with Imagendary's real story, founding year and team size.
+const practices = [
+  { title: 'Edited by hand', text: 'No batch presets. Each image is blended, masked and color-corrected by an editor who looks at it as a whole.' },
+  { title: 'Checked twice', text: 'A second editor reviews every file against your brief before delivery. Problems are caught here, not by you.' },
+  { title: 'Your style, remembered', text: 'We keep notes on how you like your images: brightness, window views, sky choice. Every order matches the last.' },
+  { title: 'Files kept private', text: 'Your photos are used only for your order and are never shown in our portfolio without your permission.' },
+];
+---
+
+<Base title="About us" description="Imagendary Vietnam is a team of real estate photo editors in Ho Chi Minh City, editing listings for photographers and agents worldwide.">
+  <section class="page-hero dark">
+    <div class="wrap about-hero">
+      <div>
+        <h1>Editors who care how a home looks online</h1>
+        <p class="lede">
+          Imagendary Vietnam is a team of photo editors in Ho Chi Minh City. We edit real estate photos for
+          photographers, agents and agencies around the world.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section white">
+    <div class="wrap story">
+      <div class="story-text measure">
+        <h2>Why we started</h2>
+        <p>
+          A listing photo has one job: make someone want to see the home in person. Too many photos fail at it because
+          of a grey sky, a dark room or a window that turned pure white. Those problems are fixable, but fixing them
+          well takes time that busy photographers do not have.
+        </p>
+        <p>
+          We built Imagendary to take that work off their hands. Our editors specialise in property and nothing else,
+          so they know how a kitchen should look at midday and how warm a window should glow at dusk.
+        </p>
+        <h3>Working while you sleep</h3>
+        <p>
+          Vietnam is 11 to 15 hours ahead of North America and close to Australia's working day. Send your shoot in the
+          evening and the edited files are usually waiting when you wake up.
+        </p>
+      </div>
+      <BeforeAfter label="Living room, color and light correction" sample ratio="4 / 5" start={45}>
+        <Scene slot="before" scene="interior" state="dim" />
+        <Scene slot="after" scene="interior" state="bright" />
+      </BeforeAfter>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How we keep quality high</h2>
+      </div>
+      <dl class="practices">
+        {practices.map((p) => (
+          <div>
+            <dt>{p.title}</dt>
+            <dd>{p.text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section-tight white">
+    <div class="wrap contact-strip">
+      <h2>Talk to us</h2>
+      <dl>
+        <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+        <div><dt>Phone</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
+        <div><dt>Studio</dt><dd>{site.address}</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .story { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-8); align-items: center; }
+  .story-text { display: grid; gap: var(--s-4); }
+  .story-text h2 { font-size: var(--step-3); }
+  .story-text h3 { margin-top: var(--s-4); }
+  .story-text p { color: var(--muted); }
+  .story-text p + p { margin-top: 0; }
+
+  .practices { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 var(--s-7); }
+  .practices > div { padding-block: var(--s-6); border-top: 1px solid var(--line); }
+  .practices dt { font-size: var(--step-2); font-weight: 700; font-stretch: 115%; letter-spacing: -0.01em; }
+  .practices dd { margin: var(--s-3) 0 0; color: var(--muted); max-width: 46ch; }
+
+  .contact-strip { display: grid; grid-template-columns: 1fr 2fr; gap: var(--s-6); align-items: start; }
+  .contact-strip h2 { font-size: var(--step-3); }
+  .contact-strip dl { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-5); }
+  .contact-strip dt { font-size: var(--step--1); color: var(--muted); }
+  .contact-strip dd { margin: var(--s-1) 0 0; font-weight: 600; overflow-wrap: anywhere; }
+
+  @media (max-width: 900px) {
+    .story, .contact-strip { grid-template-columns: 1fr; }
+    .practices { grid-template-columns: 1fr; }
+    .contact-strip dl { grid-template-columns: 1fr; }
+  }
+</style>

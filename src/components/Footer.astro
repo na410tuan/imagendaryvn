@@ -1,0 +1,109 @@
+---
+import Logo from './Logo.astro';
+import { site, services } from '../data/site';
+const year = new Date().getFullYear();
+const socials = site.socials.filter((s) => s.url);
+---
+
+<footer class="site-footer dark">
+  <div class="wrap">
+    <div class="footer-cta">
+      <h2>Send us {site.freeTrialImages} photos. We will edit them free.</h2>
+      <div class="btn-row">
+        <a href="/order/" class="btn">Start free trial</a>
+        <a href="/pricing/" class="btn btn-ghost">See pricing</a>
+      </div>
+    </div>
+
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <Logo />
+        <p class="note">{site.description}</p>
+      </div>
+
+      <nav aria-label="Services">
+        <h3 class="footer-h">Services</h3>
+        <ul>
+          {services.map((s) => (
+            <li><a href={`/services/#${s.slug}`}>{s.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Company">
+        <h3 class="footer-h">Company</h3>
+        <ul>
+          <li><a href="/portfolio/">Portfolio</a></li>
+          <li><a href="/pricing/">Pricing</a></li>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/order/">Place an order</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h3 class="footer-h">Contact</h3>
+        <ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
+          {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp}`} rel="noopener">WhatsApp</a></li>}
+          <li class="note">{site.address}</li>
+          <li class="note">{site.hours}</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-base">
+      <p class="note">© {year} {site.name}. All rights reserved.</p>
+      {socials.length > 0 && (
+        <ul class="socials">
+          {socials.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer { padding-block: var(--s-9) var(--s-6); }
+  .footer-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: var(--s-6);
+    padding-bottom: var(--s-8);
+    border-bottom: 1px solid var(--ink-3);
+  }
+  .footer-cta h2 { max-width: 16ch; }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+    gap: var(--s-7);
+    padding-block: var(--s-8);
+  }
+  .footer-brand { display: grid; gap: var(--s-4); align-content: start; }
+  .footer-brand .note { max-width: 36ch; }
+  .footer-h { font-size: var(--step-0); font-stretch: 110%; margin-bottom: var(--s-4); color: var(--on-ink); }
+  .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  .site-footer a:not(.btn) { color: var(--on-ink-muted); text-decoration: none; }
+  .site-footer a:not(.btn):hover { color: var(--glow); text-decoration: underline; }
+
+  .footer-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--s-4);
+    padding-top: var(--s-5);
+    border-top: 1px solid var(--ink-3);
+  }
+  .socials { display: flex !important; gap: var(--s-5) !important; }
+
+  @media (max-width: 900px) {
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+  @media (max-width: 520px) {
+    .footer-grid { grid-template-columns: 1fr; gap: var(--s-6); }
+  }
+</style>
