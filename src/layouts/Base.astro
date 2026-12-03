@@ -25,11 +25,13 @@ const jsonLd = {
   url: Astro.site?.toString(),
   email: site.email,
   telephone: site.phone,
-  areaServed: 'Worldwide',
-  address: { '@type': 'PostalAddress', addressLocality: 'Ho Chi Minh City', addressCountry: 'VN' },
+  logo: new URL('/icon-512.png', Astro.site).toString(),
+  sameAs: site.socials.map((s) => s.url),
+  areaServed: ['US', 'AU', 'Europe'],
+  address: { '@type': 'PostalAddress', addressCountry: 'VN' },
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Real estate photo editing',
+    name: 'Real estate photo and video editing',
     itemListElement: services.map((s) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: s.name, description: s.summary },
@@ -50,7 +52,9 @@ const jsonLd = {
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
     <meta name="theme-color" content="#1b2340" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-512.png" type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

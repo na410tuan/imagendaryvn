@@ -8,8 +8,9 @@ import { site } from '../data/site';
     <div class="wrap">
       <h1>Order received</h1>
       <p class="lede">
-        Thank you. We have your order and will confirm it by email within a few hours. If you do not hear from us,
-        check your spam folder or write to <a href={`mailto:${site.email}`}>{site.email}</a>.
+        Thank you. We have your order and will reply by email. If you do not hear from us, check your spam folder,
+        write to <a href={`mailto:${site.email}`}>{site.email}</a> or{' '}
+        <a href={site.whatsappUrl} rel="noopener" target="_blank">message us on WhatsApp</a>.
       </p>
       <div class="btn-row">
         <a href="/" class="btn">Back to home</a>

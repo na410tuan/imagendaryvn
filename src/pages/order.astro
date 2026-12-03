@@ -3,12 +3,13 @@ import Base from '../layouts/Base.astro';
 import { services, site, process } from '../data/site';
 ---
 
-<Base title="Place an order" description={`Send us your real estate photos for editing. Your first ${site.freeTrialImages} images are free.`}>
+<Base title="Place an order" description={`Send us your real estate photos or videos for editing. Free test on ${site.freeTest}.`}>
   <section class="page-hero dark">
     <div class="wrap">
-      <h1>Send us your photos</h1>
+      <h1>Send us your files</h1>
       <p class="lede">
-        Fill in the form and share a link to your files. We confirm every order by email within a few hours.
+        Fill in the form and share a link to your photos or footage. Files sent in your afternoon or evening are back
+        {site.turnaround}.
       </p>
     </div>
   </section>
@@ -51,23 +52,9 @@ import { services, site, process } from '../data/site';
               <p class="field-error" id="e-service" data-error-for="service"></p>
             </div>
             <div class="field">
-              <label for="f-images">Number of images</label>
+              <label for="f-images">Number of images or videos</label>
               <input id="f-images" name="images" type="number" inputmode="numeric" min="1" max="5000" required aria-describedby="e-images" />
               <p class="field-error" id="e-images" data-error-for="images"></p>
-            </div>
-          </div>
-
-          <div class="field">
-            <span class="label" id="l-turn">Turnaround</span>
-            <div class="choice-row" role="radiogroup" aria-labelledby="l-turn">
-              <label class="choice">
-                <input type="radio" name="turnaround" value="standard" checked />
-                <span><strong>Standard</strong> within {site.standardTurnaround}</span>
-              </label>
-              <label class="choice">
-                <input type="radio" name="turnaround" value="rush" />
-                <span><strong>Rush</strong> within {site.rushTurnaround}</span>
-              </label>
             </div>
           </div>
 
@@ -86,7 +73,7 @@ import { services, site, process } from '../data/site';
 
           <label class="check">
             <input type="checkbox" name="free_trial" value="yes" />
-            <span>This is my free trial ({site.freeTrialImages} images free)</span>
+            <span>This is my free test ({site.freeTest})</span>
           </label>
         </fieldset>
 
@@ -115,7 +102,10 @@ import { services, site, process } from '../data/site';
           ))}
         </ol>
         <div class="aside-contact">
-          <p>Prefer email? Send your link to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+          <p>
+            Prefer email? Send your link to <a href={`mailto:${site.email}`}>{site.email}</a> or{' '}
+            <a href={site.whatsappUrl} rel="noopener" target="_blank">message us on WhatsApp</a>.
+          </p>
         </div>
       </aside>
     </div>
@@ -220,7 +210,7 @@ import { services, site, process } from '../data/site';
       name: () => 'Please enter your name.',
       email: (el) => (el.value ? 'Please enter a valid email address, like name@example.com.' : 'Please enter your email address.'),
       service: () => 'Please choose a service, or pick "Not sure".',
-      images: () => 'Please enter how many images you are sending (at least 1).',
+      images: () => 'Please enter how many images or videos you are sending (at least 1).',
       files_link: (el) => (el.value ? 'Please enter a full link starting with https://' : 'Please paste the link to your photos.'),
     };
 

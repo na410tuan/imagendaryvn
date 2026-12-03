@@ -171,7 +171,7 @@ const room = dim
     </g>
   )}
 
-  {scene === 'interior' && (
+  {(scene === 'interior' || scene === 'video') && (
     <g>
       <defs>
         <linearGradient id={`${id}-view`} x1="0" y1="0" x2="0" y2="1">
@@ -272,6 +272,18 @@ const room = dim
           </g>
         </g>
       )}
+    </g>
+  )}
+
+  {scene === 'video' && (
+    <g>
+      <rect y="860" width="1600" height="140" fill="#0f1530" opacity="0.72" />
+      <circle cx="90" cy="930" r="34" fill="#ffffff" />
+      <path d="M80 912 L106 930 L80 948 Z" fill="#1b2340" />
+      <rect x="160" y="924" width="1240" height="12" rx="6" fill="#ffffff" opacity="0.3" />
+      <rect x="160" y="924" width={dim ? 260 : 720} height="12" rx="6" fill="#f4b544" />
+      <circle cx={160 + (dim ? 260 : 720)} cy="930" r="16" fill="#ffffff" />
+      <text x="1440" y="942" font-size="34" fill="#ffffff" font-family="var(--font, sans-serif)">{dim ? '0:42' : '1:58'}</text>
     </g>
   )}
 

@@ -30,9 +30,9 @@ Cần Node.js 20 trở lên. Form đặt đơn chỉ gửi được email khi đ
 Tìm chữ `TODO` trong code để thấy mọi chỗ cần thay.
 
 1. **Thông tin liên hệ, dịch vụ, giá**: sửa `src/data/site.ts`.
-2. **Logo**: chép file logo vào `public/` (ví dụ `public/logo.svg`), rồi sửa `src/components/Logo.astro` và `public/favicon.svg`.
+2. **Logo**: `public/logo-white.png` và `public/logo-dark.png` là bản ngang ghép từ `logo-1.png` (Drive: 0 - Không được xoá/Website). Favicon là `favicon-48.png`, `apple-touch-icon.png` và `icon-512.png`.
 3. **Ảnh before/after thật**:
-   - Chép ảnh vào `public/images/work/` với tên `<slug>-before.jpg` và `<slug>-after.jpg`, ví dụ `day-to-dusk-before.jpg` và `day-to-dusk-after.jpg`. Danh sách slug nằm trong `src/data/site.ts`.
+   - Chép ảnh vào `public/images/work/` với tên `<slug>-before.jpg` và `<slug>-after.jpg`, ví dụ `virtual-twilight-before.jpg` và `virtual-twilight-after.jpg`. Danh sách slug nằm trong `src/data/site.ts`.
    - Thêm slug đó vào mảng `photoSlugs` trong `src/components/ServiceSlider.astro`.
    - Nên dùng ảnh JPG hoặc WebP rộng khoảng 2000px, mỗi file dưới 400 KB.
 4. **Tên miền**: sửa `site` trong `astro.config.mjs`.

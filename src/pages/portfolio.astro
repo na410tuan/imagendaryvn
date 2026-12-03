@@ -3,42 +3,38 @@ import Base from '../layouts/Base.astro';
 import ServiceSlider from '../components/ServiceSlider.astro';
 import { services } from '../data/site';
 
-const categoryOf = (scene: string, slug: string) =>
-  slug === 'virtual-staging' ? 'staging' : scene === 'exterior' || scene === 'aerial' ? 'exteriors' : scene === 'plan' ? 'plans' : 'interiors';
-
-const filters = [
-  { id: 'all', label: 'All work' },
-  { id: 'interiors', label: 'Interiors' },
-  { id: 'exteriors', label: 'Exteriors' },
-  { id: 'staging', label: 'Virtual staging' },
-  { id: 'plans', label: 'Floor plans' },
-];
+// One tab per service; the first one is shown when the page opens.
+// TODO: add more examples per service once real before/after photos are uploaded.
+const first = services[0].slug;
 ---
 
-<Base title="Portfolio" description="Before and after examples of our real estate photo editing: interiors, exteriors, virtual staging and floor plans.">
+<Base title="Portfolio" description="Before and after examples of our real estate editing: HDR, virtual staging, virtual twilight and video.">
   <section class="page-hero dark">
     <div class="wrap">
       <h1>Before and after</h1>
-      <p class="lede">Drag any image to compare the original with our edit. Every result here was finished by hand.</p>
+      <p class="lede">Choose a service, then drag any image to compare the original with our edit.</p>
     </div>
   </section>
 
   <section class="section-tight white">
     <div class="wrap">
-      <div class="filters" role="group" aria-label="Filter portfolio">
-        {filters.map((f, i) => (
-          <button type="button" class="filter" data-filter={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+      <div class="filters" role="group" aria-label="Show work for">
+        {services.map((s) => (
+          <button type="button" class="filter" data-filter={s.slug} aria-pressed={s.slug === first ? 'true' : 'false'}>{s.name}</button>
         ))}
       </div>
       <p class="visually-hidden" aria-live="polite" data-filter-status></p>
 
       <ul class="gallery">
         {services.map((s) => (
-          <li data-cat={categoryOf(s.scene, s.slug)}>
-            <ServiceSlider service={s} ratio="4 / 3" />
+          <li data-cat={s.slug} hidden={s.slug !== first}>
+            <ServiceSlider service={s} ratio="16 / 10" />
             <div class="gallery-cap">
-              <h2>{s.name}</h2>
-              <a href={`/services/#${s.slug}`}>About this service</a>
+              <div>
+                <h2>{s.name}</h2>
+                <p class="note">{s.summary}</p>
+              </div>
+              <a href={`/order/?service=${s.slug}`} class="btn btn-ink">Order this service<span class="visually-hidden">: {s.name}</span></a>
             </div>
           </li>
         ))}
@@ -48,7 +44,7 @@ const filters = [
 </Base>
 
 <style>
-  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-7); }
+  .filters { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-bottom: var(--s-6); }
   .filter {
     min-height: 44px;
     padding: 0 var(--s-5);
@@ -65,14 +61,17 @@ const filters = [
   .filter[aria-pressed='true'] { background: var(--ink); border-color: var(--ink); color: var(--on-ink); }
   .filter:focus-visible { outline-color: var(--sky); }
 
-  .gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-7) var(--s-6); }
+  .gallery { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-7); }
   .gallery li[hidden] { display: none; }
-  .gallery-cap { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s-4); margin-top: var(--s-4); }
-  .gallery-cap h2 { font-size: var(--step-1); font-stretch: 110%; }
-  .gallery-cap a { font-size: var(--step--1); white-space: nowrap; }
+  .gallery-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s-4); margin-top: var(--s-5); }
+  .gallery-cap h2 { font-size: var(--step-2); font-stretch: 112%; }
+  .gallery-cap .note { margin-top: var(--s-1); max-width: 60ch; }
 
-  @media (max-width: 760px) {
-    .gallery { grid-template-columns: 1fr; gap: var(--s-6); }
+  @media (max-width: 600px) {
+    .filters { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filter { flex: none; }
+    .gallery-cap .btn { width: 100%; }
   }
 </style>
 
@@ -84,13 +83,8 @@ const filters = [
     btn.addEventListener('click', () => {
       const f = btn.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
-      items.forEach((it) => {
-        const show = f === 'all' || it.dataset.cat === f;
-        it.hidden = !show;
-        if (show) shown++;
-      });
-      if (status) status.textContent = `Showing ${shown} ${shown === 1 ? 'example' : 'examples'}`;
+      items.forEach((it) => (it.hidden = it.dataset.cat !== f));
+      if (status) status.textContent = `Showing ${btn.textContent}`;
     }),
   );
 </script>

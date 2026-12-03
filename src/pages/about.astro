@@ -2,50 +2,44 @@
 import Base from '../layouts/Base.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Scene from '../components/Scene.astro';
-import { site } from '../data/site';
+import { site, services } from '../data/site';
 
-// TODO: replace the story below with Imagendary's real story, founding year and team size.
-const practices = [
-  { title: 'Edited by hand', text: 'No batch presets. Each image is blended, masked and color-corrected by an editor who looks at it as a whole.' },
-  { title: 'Checked twice', text: 'A second editor reviews every file against your brief before delivery. Problems are caught here, not by you.' },
-  { title: 'Your style, remembered', text: 'We keep notes on how you like your images: brightness, window views, sky choice. Every order matches the last.' },
-  { title: 'Files kept private', text: 'Your photos are used only for your order and are never shown in our portfolio without your permission.' },
+const points = [
+  { title: `${site.yearsExperience} years of property editing`, text: `Photographers, studios and real estate agencies in ${site.markets} have trusted us with their listings.` },
+  { title: 'We work while you sleep', text: 'Send your files in the afternoon or evening and have the finished photos back before your next morning.' },
+  { title: 'A natural, consistent look', text: 'We keep the look natural and consistent across every photo in a listing, ready to deliver to your agents.' },
+  { title: 'Photos and video', text: services.map((s) => s.name).join(', ') + ', all from one team.' },
 ];
 ---
 
-<Base title="About us" description="Imagendary Vietnam is a team of real estate photo editors in Ho Chi Minh City, editing listings for photographers and agents worldwide.">
+<Base title="About us" description={`Imagendary Vietnam is a real estate photo editing team based in Vietnam, editing for photographers and agencies in ${site.markets} for ${site.yearsExperience} years.`}>
   <section class="page-hero dark">
-    <div class="wrap about-hero">
-      <div>
-        <h1>Editors who care how a home looks online</h1>
-        <p class="lede">
-          Imagendary Vietnam is a team of photo editors in Ho Chi Minh City. We edit real estate photos for
-          photographers, agents and agencies around the world.
-        </p>
-      </div>
+    <div class="wrap">
+      <h1>A real estate editing team based in Vietnam</h1>
+      <p class="lede">
+        For {site.yearsExperience} years we have been editing property photos for photographers, studios and real estate
+        agencies in {site.markets}.
+      </p>
     </div>
   </section>
 
   <section class="section white">
     <div class="wrap story">
       <div class="story-text measure">
-        <h2>Why we started</h2>
+        <h2>Finished by morning</h2>
         <p>
-          A listing photo has one job: make someone want to see the home in person. Too many photos fail at it because
-          of a grey sky, a dark room or a window that turned pure white. Those problems are fixable, but fixing them
-          well takes time that busy photographers do not have.
+          Because we work while you sleep, you can send your files in the afternoon or evening and have the finished
+          photos back before your next morning, ready to deliver to your agents.
         </p>
         <p>
-          We built Imagendary to take that work off their hands. Our editors specialise in property and nothing else,
-          so they know how a kitchen should look at midday and how warm a window should glow at dusk.
+          We edit HDR and flambient blends, virtual staging, virtual twilight and real estate video, and we keep the
+          look natural and consistent across every photo in a listing.
         </p>
-        <h3>Working while you sleep</h3>
-        <p>
-          Vietnam is 11 to 15 hours ahead of North America and close to Australia's working day. Send your shoot in the
-          evening and the edited files are usually waiting when you wake up.
-        </p>
+        <div class="btn-row">
+          <a href="/order/" class="btn btn-ink">Get a free test on {site.freeTest}</a>
+        </div>
       </div>
-      <BeforeAfter label="Living room, color and light correction" sample ratio="4 / 5" start={45}>
+      <BeforeAfter label="Living room, HDR editing" sample ratio="4 / 5" start={45}>
         <Scene slot="before" scene="interior" state="dim" />
         <Scene slot="after" scene="interior" state="bright" />
       </BeforeAfter>
@@ -55,10 +49,10 @@ const practices = [
   <section class="section">
     <div class="wrap">
       <div class="section-head">
-        <h2>How we keep quality high</h2>
+        <h2>Why photographers work with us</h2>
       </div>
       <dl class="practices">
-        {practices.map((p) => (
+        {points.map((p) => (
           <div>
             <dt>{p.title}</dt>
             <dd>{p.text}</dd>
@@ -74,7 +68,7 @@ const practices = [
       <dl>
         <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
         <div><dt>Phone</dt><dd><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></dd></div>
-        <div><dt>Studio</dt><dd>{site.address}</dd></div>
+        <div><dt>WhatsApp</dt><dd><a href={site.whatsappUrl} rel="noopener" target="_blank">Send a message</a></dd></div>
       </dl>
     </div>
   </section>
@@ -82,11 +76,11 @@ const practices = [
 
 <style>
   .story { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s-8); align-items: center; }
-  .story-text { display: grid; gap: var(--s-4); }
+  .story-text { display: grid; gap: var(--s-4); justify-items: start; }
   .story-text h2 { font-size: var(--step-3); }
-  .story-text h3 { margin-top: var(--s-4); }
   .story-text p { color: var(--muted); }
   .story-text p + p { margin-top: 0; }
+  .story-text .btn-row { margin-top: var(--s-3); }
 
   .practices { margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 var(--s-7); }
   .practices > div { padding-block: var(--s-6); border-top: 1px solid var(--line); }

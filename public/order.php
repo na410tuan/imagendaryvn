@@ -9,7 +9,7 @@
 declare(strict_types=1);
 
 $config = [
-    'to'        => 'hello@imagendary.vn',      // where orders are sent
+    'to'        => 'imagendary.vn@gmail.com',  // where orders are sent
     'from'      => 'no-reply@imagendary.vn',   // must be an address on your own domain
     'subject'   => 'New order from the website',
     'rate_max'  => 5,                          // max submissions per IP...
@@ -75,7 +75,6 @@ $email     = $oneLine($field('email', 160));
 $company   = $oneLine($field('company', 160));
 $service   = $oneLine($field('service', 60));
 $images    = (int) $field('images', 6);
-$turn      = $field('turnaround', 10) === 'rush' ? 'Rush' : 'Standard';
 $link      = $oneLine($field('files_link', 500));
 $notes     = $field('notes', 4000);
 $freeTrial = $field('free_trial', 5) === 'yes';
@@ -101,9 +100,8 @@ $body = implode("\n", [
     'Email:       ' . $email,
     'Company:     ' . ($company ?: '-'),
     'Service:     ' . $serviceName,
-    'Images:      ' . $images,
-    'Turnaround:  ' . $turn,
-    'Free trial:  ' . ($freeTrial ? 'Yes' : 'No'),
+    'Quantity:    ' . $images,
+    'Free test:   ' . ($freeTrial ? 'Yes' : 'No'),
     'Files:       ' . $link,
     '',
     'Instructions:',
@@ -113,7 +111,7 @@ $body = implode("\n", [
     'Sent ' . gmdate('Y-m-d H:i') . ' UTC from ' . $ip,
 ]);
 
-$subject = $config['subject'] . ': ' . $serviceName . ' (' . $images . ' images)' . ($freeTrial ? ' [FREE TRIAL]' : '');
+$subject = $config['subject'] . ': ' . $serviceName . ' (' . $images . ')' . ($freeTrial ? ' [FREE TEST]' : '');
 $headers = [
     'From: Imagendary website <' . $config['from'] . '>',
     'Reply-To: ' . $name . ' <' . $email . '>',

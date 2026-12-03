@@ -2,23 +2,22 @@
 import Logo from './Logo.astro';
 import { site, services } from '../data/site';
 const year = new Date().getFullYear();
-const socials = site.socials.filter((s) => s.url);
 ---
 
 <footer class="site-footer dark">
   <div class="wrap">
     <div class="footer-cta">
-      <h2>Send us {site.freeTrialImages} photos. We will edit them free.</h2>
+      <h2>Try a free test on {site.freeTest}.</h2>
       <div class="btn-row">
-        <a href="/order/" class="btn">Start free trial</a>
+        <a href="/order/" class="btn">Get a free test</a>
         <a href="/pricing/" class="btn btn-ghost">See pricing</a>
       </div>
     </div>
 
     <div class="footer-grid">
       <div class="footer-brand">
-        <Logo />
-        <p class="note">{site.description}</p>
+        <Logo height={44} />
+        <p class="note">Real estate photo editing delivered by your next morning.</p>
       </div>
 
       <nav aria-label="Services">
@@ -45,20 +44,16 @@ const socials = site.socials.filter((s) => s.url);
         <ul>
           <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
           <li><a href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a></li>
-          {site.whatsapp && <li><a href={`https://wa.me/${site.whatsapp}`} rel="noopener">WhatsApp</a></li>}
-          <li class="note">{site.address}</li>
-          <li class="note">{site.hours}</li>
+          <li><a href={site.whatsappUrl} rel="noopener" target="_blank">Message us on WhatsApp</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-base">
       <p class="note">© {year} {site.name}. All rights reserved.</p>
-      {socials.length > 0 && (
-        <ul class="socials">
-          {socials.map((s) => <li><a href={s.url} rel="noopener">{s.label}</a></li>)}
-        </ul>
-      )}
+      <ul class="socials">
+        {site.socials.map((s) => <li><a href={s.url} rel="noopener" target="_blank">{s.label}</a></li>)}
+      </ul>
     </div>
   </div>
 </footer>
@@ -82,11 +77,11 @@ const socials = site.socials.filter((s) => s.url);
     gap: var(--s-7);
     padding-block: var(--s-8);
   }
-  .footer-brand { display: grid; gap: var(--s-4); align-content: start; }
-  .footer-brand .note { max-width: 36ch; }
+  .footer-brand { display: grid; gap: var(--s-4); align-content: start; justify-items: start; }
+  .footer-brand .note { max-width: 32ch; }
   .footer-h { font-size: var(--step-0); font-stretch: 110%; margin-bottom: var(--s-4); color: var(--on-ink); }
   .site-footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
-  .site-footer a:not(.btn) { color: var(--on-ink-muted); text-decoration: none; }
+  .site-footer a:not(.btn) { color: var(--on-ink-muted); text-decoration: none; overflow-wrap: anywhere; }
   .site-footer a:not(.btn):hover { color: var(--glow); text-decoration: underline; }
 
   .footer-base {

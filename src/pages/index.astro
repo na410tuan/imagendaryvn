@@ -3,9 +3,8 @@ import Base from '../layouts/Base.astro';
 import ServiceSlider from '../components/ServiceSlider.astro';
 import { site, services, process, faqs } from '../data/site';
 
-const hero = services.find((s) => s.slug === 'day-to-dusk')!;
-const popular = ['hdr-blending', 'virtual-staging', 'day-to-dusk', 'object-removal']
-  .map((slug) => services.find((s) => s.slug === slug)!);
+const hero = services.find((s) => s.slug === 'virtual-twilight')!;
+const popular = services;
 const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
 ---
 
@@ -16,14 +15,14 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
         <h1>Same house.<br />Better light.</h1>
         <div class="hero-copy">
           <p class="lede">
-            Hand-edited real estate photos for photographers, agents and agencies. HDR, virtual staging, day to dusk
-            and more, back in your inbox within {site.standardTurnaround}.
+            HDR, virtual staging, twilight and video editing for real estate photographers, studios and agencies.
+            Send your files in the afternoon or evening and have them back {site.turnaround}.
           </p>
           <div class="btn-row">
-            <a href="/order/" class="btn">Start free trial</a>
+            <a href="/order/" class="btn">Get a free test</a>
             <a href="/portfolio/" class="btn btn-ghost">View our work</a>
           </div>
-          <p class="note">Your first {site.freeTrialImages} edits are free. No card needed.</p>
+          <p class="note">Free test on {site.freeTest}, no strings attached.</p>
         </div>
       </div>
       <ServiceSlider service={hero} intro ratio="21 / 10" class="hero-slider" />
@@ -34,16 +33,16 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
     <div class="wrap">
       <dl class="facts-list">
         <div>
-          <dt>{site.standardTurnaround}</dt>
-          <dd>Standard delivery, seven days a week. Rush orders in {site.rushTurnaround}.</dd>
+          <dt>Overnight</dt>
+          <dd>We work while you sleep. Files sent in your evening are back by your next morning.</dd>
         </div>
         <div>
-          <dt>Two editors</dt>
-          <dd>One edits, one checks. Every image is reviewed before it reaches you.</dd>
+          <dt>{site.yearsExperience} years</dt>
+          <dd>Editing property photos for photographers, studios and agencies in {site.markets}.</dd>
         </div>
         <div>
-          <dt>Free revisions</dt>
-          <dd>Not quite right? We redo it until it is, at no extra cost.</dd>
+          <dt>Natural look</dt>
+          <dd>Consistent across every photo in a listing, never over-processed.</dd>
         </div>
       </dl>
     </div>
@@ -110,8 +109,8 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
   <section class="section white" aria-labelledby="pricing-title">
     <div class="wrap pricing-preview">
       <div class="section-head">
-        <h2 id="pricing-title">Simple prices per image</h2>
-        <p class="lede">No subscriptions and no minimum order. Pay only for the photos you send.</p>
+        <h2 id="pricing-title">Simple, flat prices</h2>
+        <p class="lede">Pay per image or per video. No subscription.</p>
         <div><a href="/pricing/" class="btn btn-ink">See all prices</a></div>
       </div>
       <table class="price-table">
@@ -138,7 +137,7 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
     <div class="wrap faq-wrap">
       <div class="section-head">
         <h2 id="faq-title">Questions photographers ask us</h2>
-        <p class="lede">Anything else? Email <a href={`mailto:${site.email}`}>{site.email}</a> and we reply within a few hours.</p>
+        <p class="lede">Anything else? Email <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={site.whatsappUrl} rel="noopener" target="_blank">message us on WhatsApp</a>.</p>
       </div>
       <div class="faq">
         {faqs.slice(0, 4).map((f) => (

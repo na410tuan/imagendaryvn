@@ -6,13 +6,13 @@ import { services, faqs, site } from '../data/site';
 const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
 ---
 
-<Base title="Pricing" description="Transparent per-image prices for real estate photo editing. No subscriptions, no minimum order, first 3 edits free.">
+<Base title="Pricing" description={`Flat prices for real estate photo and video editing: HDR from $1 per image. Free test on ${site.freeTest}.`}>
   <section class="page-hero dark">
     <div class="wrap">
-      <h1>Pay per image. Nothing else.</h1>
+      <h1>Flat prices. Free test first.</h1>
       <p class="lede">
-        No subscriptions, no setup fees and no minimum order. Your first {site.freeTrialImages} images are free, so you can
-        judge the quality before you spend anything.
+        Pay per image or per video, with no subscription. Not sure yet? Try a free test on {site.freeTest}, no strings
+        attached.
       </p>
     </div>
   </section>
@@ -25,8 +25,7 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
           <thead>
             <tr>
               <th scope="col">Service</th>
-              <th scope="col">Standard ({site.standardTurnaround})</th>
-              <th scope="col">Rush ({site.rushTurnaround})</th>
+              <th scope="col">Price</th>
             </tr>
           </thead>
           <tbody>
@@ -36,30 +35,30 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
                   <a href={`/services/#${s.slug}`} class="pt-name">{s.name}</a>
                   <span class="pt-sum">{s.summary}</span>
                 </th>
-                <td data-label="Standard"><span class="price">{fmt(s.price)}</span><span class="note">{s.unit}</span></td>
-                <td data-label="Rush"><span class="price">{fmt(s.price * 1.5)}</span><span class="note">{s.unit}</span></td>
+                <td><span class="price">{fmt(s.price)}</span><span class="note">{s.unit}</span></td>
               </tr>
             ))}
           </tbody>
         </table>
-        <p class="note table-note">All prices in US dollars. Rush delivery is charged at 1.5× the standard price.</p>
+        <p class="note table-note">All prices in US dollars.</p>
       </div>
 
       <aside class="included" aria-labelledby="included-title">
-        <h2 id="included-title">Included with every order</h2>
+        <h2 id="included-title">Every order comes with</h2>
         <ul class="tick-list">
-          <li><Check /><span>Unlimited free revisions</span></li>
-          <li><Check /><span>Second-editor quality check</span></li>
-          <li><Check /><span>Full-resolution JPG, plus TIFF or PSD on request</span></li>
-          <li><Check /><span>Your saved style preferences</span></li>
-          <li><Check /><span>Delivery to Dropbox, Google Drive or email</span></li>
-          <li><Check /><span>Monthly invoicing for regular clients</span></li>
+          <li><Check /><span>Delivery {site.turnaround}</span></li>
+          <li><Check /><span>A natural, consistent look across the whole listing</span></li>
+          <li><Check /><span>Delivery by Dropbox, Google Drive or email</span></li>
+          <li><Check /><span>No subscription or minimum order</span></li>
         </ul>
         <div class="volume">
-          <h3>Sending more than 500 images a month?</h3>
-          <p>We offer volume pricing for agencies and busy studios. <a href={`mailto:${site.email}?subject=Volume%20pricing`}>Ask for a quote</a>.</p>
+          <h3>Large or regular orders?</h3>
+          <p>
+            Tell us about your volume by <a href={`mailto:${site.email}?subject=Regular%20orders`}>email</a> or{' '}
+            <a href={site.whatsappUrl} rel="noopener" target="_blank">WhatsApp</a>.
+          </p>
         </div>
-        <a href="/order/" class="btn btn-ink">Start free trial</a>
+        <a href="/order/" class="btn btn-ink">Get a free test</a>
       </aside>
     </div>
   </section>
@@ -98,8 +97,8 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
   .pricing-table td { text-align: right; padding-left: var(--s-4); white-space: nowrap; }
   .pt-name { display: block; font-weight: 650; font-size: var(--step-1); font-stretch: 110%; color: var(--ink); text-decoration: none; }
   .pt-name:hover { text-decoration: underline; }
-  .pt-sum { display: block; color: var(--muted); font-size: var(--step--1); margin-top: var(--s-1); max-width: 44ch; }
-  .pricing-table .price { display: block; font-size: var(--step-2); font-stretch: 112%; }
+  .pt-sum { display: block; color: var(--muted); font-size: var(--step--1); margin-top: var(--s-1); max-width: 48ch; }
+  .pricing-table .price { display: block; font-size: var(--step-3); font-stretch: 112%; line-height: 1.1; }
   .table-note { margin-top: var(--s-4); }
 
   .included {
@@ -124,12 +123,8 @@ const fmt = (n: number) => `$${n.toFixed(2).replace(/\.00$/, '')}`;
     .pricing-grid, .faq-wrap { grid-template-columns: 1fr; gap: var(--s-7); }
     .included { position: static; }
   }
-  @media (max-width: 600px) {
-    .pricing-table thead { display: none; }
-    .pricing-table, .pricing-table tbody, .pricing-table tr { display: block; }
-    .pricing-table tr { padding-block: var(--s-5); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
-    .pricing-table tbody th { grid-column: 1 / -1; padding: 0; border: 0; }
-    .pricing-table td { display: block; padding: 0; border: 0; text-align: left; }
-    .pricing-table td::before { content: attr(data-label); display: block; font-size: var(--step--1); color: var(--muted); }
+  @media (max-width: 520px) {
+    .pricing-table td { padding-left: var(--s-3); }
+    .pricing-table .price { font-size: var(--step-2); }
   }
 </style>

@@ -14,7 +14,7 @@ interface Props {
   class?: string;
 }
 
-const photoSlugs: string[] = []; // e.g. ['hdr-blending', 'day-to-dusk']
+const photoSlugs: string[] = []; // e.g. ['hdr-photo-editing', 'virtual-twilight']
 
 const { service, intro = false, ratio, class: className } = Astro.props;
 const hasPhotos = photoSlugs.includes(service.slug);
